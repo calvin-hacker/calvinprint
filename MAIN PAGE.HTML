@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aadhaar to PAN API Integration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: left;
+            word-wrap: break-word;
+        }
+        #result.success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        #result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        #result p {
+            margin: 5px 0;
+        }
+        #result strong {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Aadhaar to PAN Finder</h1>
+        <div class="input-group">
+            <label for="aadhaarInput">Aadhaar Number:</label>
+            <input type="text" id="aadhaarInput" placeholder="Enter 12-digit Aadhaar number">
+        </div>
+        <button onclick="findPan()">Find PAN</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+       // Server banane ke liye required modules
+const express = require('express');
+const fetch = require('node-fetch');
+const cors = require('cors'); // CORS ko enable karne ke liye
+
+const app = express();
+const port = 3000;
+
+// Middleware
+app.use(express.json()); // JSON body parse karne ke liye
+app.use(express.urlencoded({ extended: true })); // URL-encoded body parse karne ke liye
+app.use(cors()); // CORS enable karein taaki browser se request a sake
+
+// Aapka API URL aur API Key
+const API_URL = 'https://www.apizone.info/api/find_pan/aadhaar_to_pan.php';
+const API_KEY = '14f5a9db7f3a3acb8b9a6a4de9c63ad7dfda891b261ee94c832654d940c6';
+
+// Proxy endpoint banayein
+app.post('/find-pan', async (req, res) => {
+    try {
+        // HTML page se aaye data ko lein
+        const aadhaarNo = req.body.aadhaar_no;
+
+        // API ko bhej jaane wala data
+        const formData = new URLSearchParams();
+        formData.append('api_key', API_KEY);
+        formData.append('aadhaar_no', aadhaarNo);
+        
+        // Final API call
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            body: formData,
+        });
+        
+        const data = await response.json();
+        
+        // API se aaye response ko HTML page par wapas bhej dein
+        res.json(data);
+
+    } catch (error) {
+        console.error('Proxy Error:', error);
+        res.status(500).json({ status: '500', message: 'Proxy server error.' });
+    }
+});
+
+// Server shuru karein
+app.listen(port, () => {
+    console.log(`Proxy server is running at http://localhost:${port}`);
+});
+    </script>
+</body>
+</html>

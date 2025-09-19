@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <!-- Use Inter font from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind configuration to use the Inter font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-indigo-500 to-purple-600 font-sans min-h-screen flex items-center justify-center p-4">
+
+    <!-- Login Card Container -->
+    <div class="bg-white shadow-2xl rounded-3xl overflow-hidden w-full max-w-sm p-8 md:p-12 transform transition-transform duration-500 ease-in-out hover:scale-105">
+        <div class="flex justify-center mb-6">
+            <svg class="h-16 w-16 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16a4 4 0 100-8 4 4 0 000 8zM12 14v2m-4 1h8a2 2 0 002-2v-2a2 2 0 00-2-2h-8a2 2 0 00-2 2v2a2 2 0 002 2zM2 12a10 10 0 1120 0 10 10 0 01-20 0z" />
+            </svg>
+        </div>
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-2">Welcome Back!</h1>
+        <p class="text-center text-gray-600 mb-8">Sign in to continue.</p>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-6">
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">User id</label>
+                <div class="mt-1">
+                    <input id="email" name="email" type="email" autocomplete="email" required class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-300">
+                </div>
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                <div class="mt-1">
+                    <input id="password" name="password" type="password" autocomplete="current-password" required class="appearance-none block w-full px-4 py-3 border border-gray-300 rounded-xl shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 transition-colors duration-300">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <div class="flex items-center">
+                    <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                    <label for="remember-me" class="ml-2 block text-sm text-gray-900">Remember me</label>
+                </div>
+
+                <div class="text-sm">
+                    <a href="#" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors duration-300">
+                        Forgot your password?
+                    </a>
+                </div>
+            </div>
+
+            <div id="errorMessage" class="text-sm text-red-500 font-medium hidden text-center"></div>
+
+            <div>
+                <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-full shadow-lg text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-300 ease-in-out transform hover:-translate-y-1">
+                    Sign in
+                </button>
+            </div>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-600">
+            Don't have an account?
+            <a href="sign up page.html" class="font-medium text-indigo-600 hover:text-indigo-500 transition-colors duration-300">Sign up here!</a>
+        </p>
+    </div>
+
+    <!-- JavaScript for form handling -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the form from submitting normally
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+
+            // Simple validation
+            if (email === '' || password === '') {
+                errorMessage.textContent = 'Please enter both email and password.';
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+
+            // Hide any previous error messages
+            errorMessage.classList.add('hidden');
+
+            // Log the credentials to the console for demonstration
+            console.log('Login attempt with:');
+            console.log('Email:', email);
+            console.log('Password:', password);
+
+            // In a real application, you would send this data to a server
+            // for authentication using the Fetch API or XMLHttpRequest.
+            // Example:
+            // fetch('/api/login', {
+            //     method: 'POST',
+            //     headers: {
+            //         'Content-Type': 'application/json',
+            //     },
+            //     body: JSON.stringify({ email, password }),
+            // })
+            // .then(response => response.json())
+            // .then(data => {
+            //     console.log('Success:', data);
+            //     // Redirect or show a success message
+            // })
+            // .catch((error) => {
+            //     console.error('Error:', error);
+            //     errorMessage.textContent = 'Login failed. Please try again.';
+            //     errorMessage.classList.remove('hidden');
+            // });
+        });
+    </script>
+</body>
+</html>
